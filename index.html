@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terminal de Surebets · Comprobante de arbitraje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700;900&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="masthead">
+    <div class="kicker">Herramienta educativa · GA7-220501096-AA1</div>
+    <h1>Terminal&nbsp;de&nbsp;Surebets</h1>
+    <div class="sub">Calculadora de apuesta segura (arbitraje deportivo) · Colombia</div>
+  </div>
+
+  <div class="ticket-wrap">
+    <div class="perf top"></div>
+    <div class="ticket">
+      <div class="flagbar"><span></span><span></span><span></span></div>
+
+      <div class="brand">
+        <div class="name">Comprobante de Cuotas</div>
+        <div class="tag">Simulación &middot; no es una casa de apuestas real</div>
+      </div>
+
+      <hr class="dash">
+
+      <div class="row-label"><span>Resultados del evento</span></div>
+      <div class="tabs" role="tablist" aria-label="Número de resultados posibles">
+        <button type="button" class="active" data-n="2" role="tab" aria-selected="true">2 resultados</button>
+        <button type="button" data-n="3" role="tab" aria-selected="false">3 resultados</button>
+      </div>
+
+      <div id="outcomes"></div>
+
+      <hr class="dash">
+
+      <div class="row-label"><span>Modo de cálculo</span></div>
+      <div class="mode-toggle">
+        <label><input type="radio" name="mode" value="presupuesto" checked> Presupuesto fijo</label>
+        <label><input type="radio" name="mode" value="ganancia"> Ganancia deseada</label>
+      </div>
+
+      <div class="budget-field">
+        <label id="budgetLabel" for="budgetInput">Presupuesto total a repartir</label>
+        <div class="prefix-wrap">
+          <span class="prefix">COP $</span>
+          <input id="budgetInput" inputmode="numeric" value="500000">
+        </div>
+      </div>
+
+      <hr class="dash">
+
+      <div class="stamp-zone">
+        <div class="prob-line" id="probLine">Probabilidad implícita: —</div>
+        <div class="stamp" id="stamp">—</div>
+      </div>
+
+      <table class="breakdown">
+        <thead>
+          <tr><th>Resultado</th><th>Cuota</th><th>Apostar</th></tr>
+        </thead>
+        <tbody id="breakdownBody"></tbody>
+      </table>
+
+      <div class="totals" id="totals"></div>
+
+      <div class="barcode" aria-hidden="true"></div>
+      <div class="ticket-footer">
+        <div class="id" id="ticketId">TCK-000000</div>
+        <div id="ticketTime">—</div>
+        <div>Gracias por usar el simulador</div>
+      </div>
+    </div>
+    <div class="perf bottom"></div>
+  </div>
+
+ 
+<script src="script.js"></script>
+</body>
+</html>
